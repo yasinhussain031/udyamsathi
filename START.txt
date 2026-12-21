@@ -1,0 +1,72 @@
+UdyamSathi | Maharashtra government data edition | 21 December 2026
+Extract this folder separately. In Terminal, open the folder containing app.py.
+
+python3 -m venv .venv
+.venv/bin/python3 -m pip install -r requirements.txt
+.venv/bin/python3 test_odop.py
+.venv/bin/python3 test_data.py
+.venv/bin/python3 test_ranking.py
+.venv/bin/python3 -m flask --app app run --port 5001
+
+Open http://127.0.0.1:5001 and choose Nashik and Food Processing. Generate the report.
+Expand mandi prices. Change the crop to compare five selected markets per commodity.
+Under Finance, adjust actual project cost and the amount sought. PMEGP and MUDRA
+are separate screening examples. Do not assume the two can be combined.
+Stop with Control+C.
+
+Data notes
+The sources are clickable in the report. The package contains dated extracts,
+not automatic updates. Check for revisions before relying on them.
+- district_products.py covers MoFPI PMFME table 21, March 2024.
+- mh_data.json holds Census 2011 population (lakh) and density, 2024 annual
+  rainfall (mm) from Maharashtra DES district indicators, and IMD rainfall
+  departure (%) for the week ending 28 October 2026. The IMD link rotates.
+- micro, small, medium are district counts from Lok Sabha Q953, annex I,
+  through 31 Jan 2026. Newer statewide July counts come from Rajya Sabha
+  Q2479. Different dates cannot be summed. No sector-level competition data.
+- Tourism Ministry, India Tourism Statistics 2026, chapter 4. Maharashtra
+  estimates for 2025 are extrapolated using national growth, not bookings.
+- archive holds selected Agmarknet averages from Maharashtra Agriculture,
+  week ending 8 March 2026, in INR/quintal. December onion context is from PIB.
+- PMEGP and MUDRA checks run locally in the
+  browser. See templates/support.html for policy sources. Check current intake.
+- For matched districts a 5 km circle uses pi x 25 x district density, capped
+  at district population. Real settlement patterns, roads and boundaries vary.
+  The hypothetical customer share is 10% plus the sample demand score / 1000.
+  Business scores, local indices, sales, expenses and EMI are sample scenarios.
+  Unmatched locations use generic assumptions. Enter district, Maharashtra.
+
+Optional daily prices
+Set DATA_GOV_IN_API_KEY in the server environment before starting or in Vercel
+before redeploying. Keep it out of Git. No key is needed for the bundled data.
+The button checks data.gov.in on demand. Up to 60 dated records from the first
+500 district results are shown. Coverage depends on reporting and district
+spelling. Cache duration is 30 minutes per process. No live key was available
+for testing. Protect the route with rate limits before enabling it publicly.
+
+This is a separate copy based on GitHub main 279f9e4. Preserve your original
+verification file, configuration and any newer edits when merging into Git.
+No changes have been pushed to your repository or Vercel.
+
+Classic frontend and multilingual reports
+Use the language menu before or after running a report. English, Hindi, Marathi,
+Tamil, Telugu and Bengali are bundled. Translations use a mix of authored
+templates and machine-translated phrases. Some passages are summarized.
+Location names, user text and agency names may stay in the original script.
+For unknown locations in suggestion mode, select one of the four rows to open
+its example report. On supported districts the first suggestion opens directly.
+Select a different row under Best alternatives to compare it.
+
+Ask UdyamSathi
+The website chat runs locally in the browser, reads the active report and
+scheme form, and uses topic matching, page search and calculations. Try
+"How much capital do I need?", "Explain SWOT", "What is my break even?",
+"EMI 200000 at 8% for 3 years" or "What is my second option?".
+The last example compares the shortlist. The calculator assumes monthly
+payments with no grace period. Menu buttons work in all six languages.
+This is a guided assistant, not an unrestricted language model. It does not
+search the web or determine final eligibility. No translation or chat key is
+required. The older /api/chat endpoint remains for legacy clients only.
+
+The website has not been deployed. Keep any Google verification HTML file
+and environment settings already in your live project when merging.

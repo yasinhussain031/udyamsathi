@@ -8,3 +8,37 @@
 .insight-box{padding:14px;border-radius:12px;background:linear-gradient(135deg,#fff5e7,#eef7ff);border:1px solid #e2eaf2;margin:14px 0}.insight-box span,.mini-label{display:block;font-size:8px;font-weight:900;letter-spacing:.1em;color:#b76513}.insight-box b{display:block;font-size:13px;color:#12355B;margin-top:5px}.three-column{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.three-column>div{padding:16px;background:#f8fbfe;border:1px solid #e3edf4;border-radius:13px}.three-column p{font-size:10px;line-height:1.65;color:#596d80;margin:8px 0 0}.scheme-explainer{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.scheme-explainer h4{margin:15px 0 10px}.finance-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.finance-flow span{padding:9px 11px;border-radius:999px;background:#eef7ff;border:1px solid #d8e9fa;color:#1e66a8;font-size:9px;font-weight:900}.finance-flow b{color:var(--orange);font-size:14px}.scheme-explainer>p{font-size:10px;line-height:1.6;color:#5d7084}.report{max-width:1280px}.analyzer{max-width:1280px;margin-left:auto;margin-right:auto}.report-header{padding-top:4px}.card{box-shadow:0 12px 34px rgba(18,53,91,.07)}
 @media(max-width:1000px){.input-grid-final{grid-template-columns:1fr 1fr}.three-column{grid-template-columns:1fr}}
 @media(max-width:600px){.input-grid-final{grid-template-columns:1fr}.decision-banner{grid-template-columns:1fr}.decision-banner small{grid-column:1}.finance-flow{align-items:flex-start}.finance-flow b{display:none}}
+
+.gov{padding:clamp(16px,3vw,32px);background:#fff;border:1px solid #d6e5f2;border-radius:22px;margin:20px 0;color:#12355b;scroll-margin-top:95px}
+.gov h2{font-size:clamp(22px,3vw,30px);margin:10px 0 16px}
+.gov p,.modelnote{font-size:14px;line-height:1.55;margin:12px 0}
+.gov .factgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.gov .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gov article{background:#f0f7ff;padding:16px;border-radius:14px}
+.gov article strong{display:block;font-size:24px;color:#1256a6;margin:9px 0}
+.gov small,.gov label{font-size:13px;line-height:1.5}
+.gov a{font-size:13px;text-decoration:underline;color:#07579c}
+.gov details{padding:14px;background:#f9fbff;border-radius:12px}
+.gov summary{font-weight:750;cursor:pointer}
+.gov h3{margin-top:18px}
+.gov select,.gov input{display:block;margin:6px 0;width:100%;padding:10px;border:1px solid #acbfd8;border-radius:9px;background:white;color:#12355b;font:inherit}
+.gov [hidden]{display:none!important}
+#priceOutput{max-height:340px;overflow:auto}
+#priceOutput table{min-width:490px}
+#oldPrices table{max-width:520px}
+.modelnote{padding:14px 18px;border-left:4px solid #e88121;color:#713800;background:#fff5e9}
+@media(max-width:950px){.gov .factgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.gov .factgrid{grid-template-columns:1fr}}
+
+#results.pickIdea > :not(:has(#recs)), #results.pickIdea #actionSection {display:none!important}
+#results.pickIdea .dashboard:has(#recs){grid-template-columns:1fr}
+#recs .rec{cursor:pointer}
+#recs .rec:is(:hover,:focus-visible){outline:2px solid var(--blue);border-radius:10px}
+#topics{display:flex;gap:6px;overflow-x:auto;padding:7px 10px;flex:none;background:#fff}
+#topics button{white-space:nowrap;font:inherit;font-size:12px;color:#164d82;background:#eff7ff;border:1px solid #bcd3ea;border-radius:15px;padding:6px 10px;cursor:pointer}
+.messages .bot{white-space:pre-line;overflow-wrap:anywhere}
+.chatbox{max-width:calc(100vw - 28px);max-height:calc(100dvh - 105px)}
+html:not([lang=en]) :is(.card,.gov,.metric,.hero-copy,.finance-step,.rec,.stepbar,.card-title){min-width:0;overflow-wrap:anywhere}
+html:not([lang=en]) .grid select,html:not([lang=en]) .gov select{height:auto;min-height:46px;line-height:1.4;max-width:100%}
+html:not([lang=en]) .hero h1{line-height:1.28}
+html:not([lang=en]) .stepbar{flex-wrap:wrap}

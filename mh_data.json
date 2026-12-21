@@ -1,0 +1,516 @@
+{
+  "districts": {
+    "ahmednagar": {
+      "name": "Ahilyanagar",
+      "lakh": 45.4,
+      "density": 266,
+      "rain": 757.6,
+      "departure": -100,
+      "micro": 354145,
+      "small": 1964,
+      "medium": 99
+    },
+    "akola": {
+      "name": "Akola",
+      "lakh": 18.1,
+      "density": 320,
+      "rain": 889.8,
+      "departure": -99,
+      "micro": 128203,
+      "small": 681,
+      "medium": 52
+    },
+    "amravati": {
+      "name": "Amravati",
+      "lakh": 28.9,
+      "density": 237,
+      "rain": 904,
+      "departure": -99,
+      "micro": 214491,
+      "small": 824,
+      "medium": 43
+    },
+    "aurangabad": {
+      "name": "Chhatrapati Sambhajinagar",
+      "lakh": 37,
+      "density": 365,
+      "rain": 782.4,
+      "departure": -100,
+      "micro": 377559,
+      "small": 2064,
+      "medium": 190
+    },
+    "beed": {
+      "name": "Beed",
+      "lakh": 25.9,
+      "density": 242,
+      "rain": 805.4,
+      "departure": -100,
+      "micro": 154048,
+      "small": 588,
+      "medium": 42
+    },
+    "bhandara": {
+      "name": "Bhandara",
+      "lakh": 12,
+      "density": 294,
+      "rain": 1334.2,
+      "departure": -99,
+      "micro": 102692,
+      "small": 201,
+      "medium": 9
+    },
+    "buldhana": {
+      "name": "Buldhana",
+      "lakh": 25.9,
+      "density": 268,
+      "rain": 994.4,
+      "departure": -99,
+      "micro": 165354,
+      "small": 610,
+      "medium": 38
+    },
+    "chandrapur": {
+      "name": "Chandrapur",
+      "lakh": 22,
+      "density": 193,
+      "rain": 1372.7,
+      "departure": -99,
+      "micro": 152016,
+      "small": 557,
+      "medium": 40
+    },
+    "dhule": {
+      "name": "Dhule",
+      "lakh": 20.5,
+      "density": 285,
+      "rain": 866.4,
+      "departure": -100,
+      "micro": 107825,
+      "small": 523,
+      "medium": 37
+    },
+    "gadchiroli": {
+      "name": "Gadchiroli",
+      "lakh": 10.7,
+      "density": 74,
+      "rain": 1699.2,
+      "departure": -100,
+      "micro": 42248,
+      "small": 145,
+      "medium": 7
+    },
+    "gondia": {
+      "name": "Gondiya",
+      "lakh": 13.2,
+      "density": 253,
+      "rain": 1435.6,
+      "departure": -99,
+      "micro": 92657,
+      "small": 490,
+      "medium": 11
+    },
+    "hingoli": {
+      "name": "Hingoli",
+      "lakh": 11.8,
+      "density": 244,
+      "rain": 505.5,
+      "departure": -100,
+      "micro": 68598,
+      "small": 240,
+      "medium": 10
+    },
+    "jalgaon": {
+      "name": "Jalgaon",
+      "lakh": 42.3,
+      "density": 360,
+      "rain": 1047.3,
+      "departure": -100,
+      "micro": 276040,
+      "small": 1267,
+      "medium": 111
+    },
+    "jalna": {
+      "name": "Jalna",
+      "lakh": 19.6,
+      "density": 255,
+      "rain": 884.2,
+      "departure": -100,
+      "micro": 144192,
+      "small": 555,
+      "medium": 59
+    },
+    "kolhapur": {
+      "name": "Kolhapur",
+      "lakh": 38.8,
+      "density": 504,
+      "rain": 2692.6,
+      "departure": -75,
+      "micro": 384948,
+      "small": 2434,
+      "medium": 169
+    },
+    "latur": {
+      "name": "Latur",
+      "lakh": 24.5,
+      "density": 343,
+      "rain": 1056,
+      "departure": -100,
+      "micro": 181937,
+      "small": 804,
+      "medium": 71
+    },
+    "mumbai": {
+      "name": "Mumbai City",
+      "lakh": 30.9,
+      "density": 19652,
+      "rain": 2775.7,
+      "departure": -100,
+      "micro": 551963,
+      "small": 13515,
+      "medium": 1954
+    },
+    "mumbai suburban": {
+      "name": "Mumbai Suburban",
+      "lakh": 93.6,
+      "density": 20980,
+      "rain": 3197.7,
+      "departure": -100,
+      "micro": 580216,
+      "small": 8831,
+      "medium": 1068
+    },
+    "nagpur": {
+      "name": "Nagpur",
+      "lakh": 46.5,
+      "density": 470,
+      "rain": 1217,
+      "departure": -99,
+      "micro": 579382,
+      "small": 3794,
+      "medium": 350
+    },
+    "nanded": {
+      "name": "Nanded",
+      "lakh": 33.6,
+      "density": 319,
+      "rain": 977.2,
+      "departure": -100,
+      "micro": 210393,
+      "small": 738,
+      "medium": 42
+    },
+    "nandurbar": {
+      "name": "Nandurbar",
+      "lakh": 16.5,
+      "density": 277,
+      "rain": 1214.4,
+      "departure": -100,
+      "micro": 50830,
+      "small": 295,
+      "medium": 13
+    },
+    "nashik": {
+      "name": "Nashik",
+      "lakh": 61.1,
+      "density": 393,
+      "rain": 1475,
+      "departure": -96,
+      "micro": 494189,
+      "small": 3615,
+      "medium": 195
+    },
+    "osmanabad": {
+      "name": "Dharashiv",
+      "lakh": 16.6,
+      "density": 219,
+      "rain": 881.4,
+      "departure": -100,
+      "micro": 111272,
+      "small": 285,
+      "medium": 11
+    },
+    "palghar": {
+      "name": "Palghar",
+      "lakh": 29.9,
+      "density": 559,
+      "rain": 3139.6,
+      "departure": -100,
+      "micro": 260371,
+      "small": 1731,
+      "medium": 106
+    },
+    "parbhani": {
+      "name": "Parbhani",
+      "lakh": 18.4,
+      "density": 295,
+      "rain": 1038.2,
+      "departure": -100,
+      "micro": 116575,
+      "small": 336,
+      "medium": 26
+    },
+    "pune": {
+      "name": "Pune",
+      "lakh": 94.3,
+      "density": 603,
+      "rain": 1510.5,
+      "departure": -100,
+      "micro": 1303832,
+      "small": 11786,
+      "medium": 1051
+    },
+    "raigad": {
+      "name": "Raigad",
+      "lakh": 26.3,
+      "density": 368,
+      "rain": 3995.6,
+      "departure": -100,
+      "micro": 292976,
+      "small": 1718,
+      "medium": 121
+    },
+    "ratnagiri": {
+      "name": "Ratnagiri",
+      "lakh": 16.2,
+      "density": 197,
+      "rain": 4295.1,
+      "departure": -90,
+      "micro": 111558,
+      "small": 332,
+      "medium": 10
+    },
+    "sangli": {
+      "name": "Sangli",
+      "lakh": 28.2,
+      "density": 329,
+      "rain": 875.9,
+      "departure": -100,
+      "micro": 232682,
+      "small": 1295,
+      "medium": 70
+    },
+    "satara": {
+      "name": "Satara",
+      "lakh": 30,
+      "density": 287,
+      "rain": 1134,
+      "departure": -100,
+      "micro": 227116,
+      "small": 954,
+      "medium": 65
+    },
+    "sindhudurg": {
+      "name": "Sindhudurg",
+      "lakh": 8.5,
+      "density": 163,
+      "rain": 4628.5,
+      "departure": -15,
+      "micro": 69120,
+      "small": 126,
+      "medium": 3
+    },
+    "solapur": {
+      "name": "Solapur",
+      "lakh": 43.2,
+      "density": 290,
+      "rain": 618.8,
+      "departure": -100,
+      "micro": 385060,
+      "small": 1567,
+      "medium": 75
+    },
+    "thane": {
+      "name": "Thane",
+      "lakh": 80.7,
+      "density": 1881,
+      "rain": 2883,
+      "departure": -100,
+      "micro": 944040,
+      "small": 8509,
+      "medium": 632
+    },
+    "wardha": {
+      "name": "Wardha",
+      "lakh": 13,
+      "density": 206,
+      "rain": 1202.2,
+      "departure": -99,
+      "micro": 119476,
+      "small": 378,
+      "medium": 59
+    },
+    "washim": {
+      "name": "Washim",
+      "lakh": 12,
+      "density": 244,
+      "rain": 1016.5,
+      "departure": -99,
+      "micro": 66788,
+      "small": 251,
+      "medium": 16
+    },
+    "yavatmal": {
+      "name": "Yavatmal",
+      "lakh": 27.7,
+      "density": 204,
+      "rain": 1235.9,
+      "departure": -100,
+      "micro": 161141,
+      "small": 539,
+      "medium": 38
+    }
+  },
+  "archive": [
+    [
+      "Maize",
+      "Nandgaon",
+      1550
+    ],
+    [
+      "Maize",
+      "Amalner",
+      1520
+    ],
+    [
+      "Maize",
+      "Dhule",
+      1455
+    ],
+    [
+      "Maize",
+      "Chh. Sambhajinagar",
+      1439
+    ],
+    [
+      "Maize",
+      "Jalna",
+      1525
+    ],
+    [
+      "Gram",
+      "Latur",
+      5228
+    ],
+    [
+      "Gram",
+      "Akola",
+      5180
+    ],
+    [
+      "Gram",
+      "Amaravati",
+      4990
+    ],
+    [
+      "Gram",
+      "Hinganghat",
+      5000
+    ],
+    [
+      "Gram",
+      "Malkapur",
+      5135
+    ],
+    [
+      "Tur",
+      "Latur",
+      7960
+    ],
+    [
+      "Tur",
+      "Akola",
+      7786
+    ],
+    [
+      "Tur",
+      "Amaravati",
+      7864
+    ],
+    [
+      "Tur",
+      "Karanja",
+      7584
+    ],
+    [
+      "Tur",
+      "Jalana",
+      7953
+    ],
+    [
+      "Soybean",
+      "Latur",
+      5175
+    ],
+    [
+      "Soybean",
+      "Akola",
+      5208
+    ],
+    [
+      "Soybean",
+      "Amaravati",
+      5069
+    ],
+    [
+      "Soybean",
+      "Solapur",
+      5324
+    ],
+    [
+      "Soybean",
+      "Malkapur",
+      5200
+    ],
+    [
+      "Onion",
+      "Lasalgaon",
+      953
+    ],
+    [
+      "Onion",
+      "Solapur",
+      670
+    ],
+    [
+      "Onion",
+      "Pimpalgaon",
+      892
+    ],
+    [
+      "Onion",
+      "Kolhapur",
+      920
+    ],
+    [
+      "Onion",
+      "Pune",
+      888
+    ],
+    [
+      "Tomato",
+      "Pune",
+      1075
+    ],
+    [
+      "Tomato",
+      "Mumbai",
+      1675
+    ],
+    [
+      "Tomato",
+      "Sangamner",
+      775
+    ],
+    [
+      "Tomato",
+      "Kolhapur",
+      920
+    ],
+    [
+      "Tomato",
+      "Solapur",
+      700
+    ]
+  ]
+}

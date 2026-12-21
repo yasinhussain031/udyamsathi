@@ -1,3 +1,5 @@
+from evidence import evidence, prices, DISTRICTS
+from district_products import lookup
 import os, math
 from flask import Flask, render_template, request, jsonify, send_from_directory
 
@@ -112,14 +114,14 @@ BUSINESSES = {
 }
 
 LOCATION_PROFILES = {
-    'Nashik, Maharashtra': {'population':145000,'market':86,'farm':72,'tourism':60,'road':82,'note':'Strong mix of farming, food activity and urban-rural connectivity.','crop':'Grapes, onion and vegetables'},
-    'Pune Rural, Maharashtra': {'population':180000,'market':91,'farm':55,'tourism':72,'road':91,'note':'Large nearby consumer base with strong connectivity and service demand.','crop':'Vegetables, dairy and horticulture'},
-    'Ahmednagar, Maharashtra': {'population':120000,'market':78,'farm':80,'tourism':48,'road':76,'note':'Agriculture-linked demand can support farm, food and retail businesses.','crop':'Onion, sugarcane and grains'},
-    'Satara, Maharashtra': {'population':95000,'market':76,'farm':74,'tourism':68,'road':78,'note':'Agriculture and tourism create mixed local opportunities.','crop':'Sugarcane, vegetables and horticulture'},
-    'Kolhapur, Maharashtra': {'population':135000,'market':84,'farm':76,'tourism':62,'road':84,'note':'Strong local consumption and agricultural ecosystem.','crop':'Sugarcane, dairy and vegetables'},
-    'Nagpur Rural, Maharashtra': {'population':155000,'market':82,'farm':67,'tourism':50,'road':86,'note':'Large regional market with good transport connectivity.','crop':'Orange, soybean and grains'},
-    'Chhatrapati Sambhajinagar, Maharashtra': {'population':145000,'market':83,'farm':64,'tourism':77,'road':83,'note':'Manufacturing, tourism and surrounding rural demand provide varied opportunities.','crop':'Cotton, soybean and horticulture'},
-    'Other / Enter manually': {'population':100000,'market':70,'farm':60,'tourism':50,'road':70,'note':'Generic prototype profile; production version should use live locality data.','crop':'Local crop data to be fetched'}
+    'Nashik, Maharashtra': {'population':145000,'market':86,'farm':72,'tourism':60,'road':82,'note':'Strong mix of farming, food activity and urban-rural connectivity.'},
+    'Pune Rural, Maharashtra': {'population':180000,'market':91,'farm':55,'tourism':72,'road':91,'note':'Large nearby consumer base with strong connectivity and service demand.'},
+    'Ahmednagar, Maharashtra': {'population':120000,'market':78,'farm':80,'tourism':48,'road':76,'note':'Agriculture-linked demand can support farm, food and retail businesses.'},
+    'Satara, Maharashtra': {'population':95000,'market':76,'farm':74,'tourism':68,'road':78,'note':'Agriculture and tourism create mixed local opportunities.'},
+    'Kolhapur, Maharashtra': {'population':135000,'market':84,'farm':76,'tourism':62,'road':84,'note':'Strong local consumption and agricultural ecosystem.'},
+    'Nagpur Rural, Maharashtra': {'population':155000,'market':82,'farm':67,'tourism':50,'road':86,'note':'Large regional market with good transport connectivity.'},
+    'Chhatrapati Sambhajinagar, Maharashtra': {'population':145000,'market':83,'farm':64,'tourism':77,'road':83,'note':'Manufacturing, tourism and surrounding rural demand provide varied opportunities.'},
+    'Other / Enter manually': {'population':100000,'market':70,'farm':60,'tourism':50,'road':70,'note':'Local scores use generic assumptions. See the district panel for available historical records.'}
 }
 
 INCOME_OPTIONS={'under_100000':75000,'100000_250000':175000,'250000_500000':375000,'500000_1000000':750000,'above_1000000':1250000}
@@ -134,8 +136,8 @@ def emi(principal, annual_rate, months):
     return principal/months if r==0 else principal*r*(1+r)**months/((1+r)**months-1)
 
 def scheme_for(project):
-    if project<=140000: return {'name':'Micro Finance Scheme','rate':6.5,'months':36,'moratorium':3,'max_loan':125000,'tier':'micro'}
-    if project<=5000000: return {'name':'Term Loan Scheme','rate':8.0,'months':84,'moratorium':6,'max_loan':4500000,'tier':'term'}
+    if project<=140000: return {'name':'Sample microfinance scenario','rate':6.5,'months':36,'moratorium':3,'max_loan':125000,'tier':'micro'}
+    if project<=5000000: return {'name':'Sample term loan scenario','rate':8.0,'months':84,'moratorium':6,'max_loan':4500000,'tier':'term'}
     return None
 
 def finance(margin):
@@ -149,18 +151,48 @@ def finance(margin):
 def profile(location): return LOCATION_PROFILES.get(location, LOCATION_PROFILES['Other / Enter manually'])
 
 def recommendations(margin, location, income):
-    lp=profile(location); rows=[]
-    for name,b in BUSINESSES.items():
-        capital_fit=max(0,100-abs(margin-b['capital'])/max(b['capital'],1)*45)
-        affordability=100 if margin>=b['capital']*.10 else max(35,margin/(b['capital']*.10)*100)
-        local_bonus=0
-        if name in ['Dairy & Milk Products','Food Processing','Poultry','Agri-input Store']: local_bonus+=lp['farm']*.12
-        if name=='Rural Homestay': local_bonus+=lp['tourism']*.18
-        if name in ['Tailoring & Garments','Grocery / Kirana']: local_bonus+=lp['market']*.10
-        score=capital_fit*.40+affordability*.20+b['growth']*.18+b['demand']*.12+local_bonus*.10
-        rows.append((score,name,b))
-    rows.sort(reverse=True)
-    return [{'name':n,'capital':b['capital'],'revenue':b['revenue'],'score':round(s,1),'opportunity':b['opportunity']} for s,n,b in rows[:4]]
+    """Deterministic shortlist. Weights are planning heuristics, not measured demand."""
+    match = lookup(location)
+    district = evidence(match)
+    product = match['product'] if match else ''
+    density = district['density'] if district else None
+    staples = {'Pulses', 'Maize', 'Oilseeds', 'Millets', 'Millets and wheat', 'Rice'}
+    rows = []
+    for name, b in BUSINESSES.items():
+        cost = b['capital']
+        gap = max(0, cost - margin)
+        # Reward lower funding gaps. Spare cash never hurts a business.
+        affordability = 20 * min(1, margin / cost) + 25 * max(0, 1 - gap / income)
+        local = 0
+        reason = b['validation']
+        if name == 'Dairy & Milk Products' and product == 'Dairy':
+            local, reason = 36, 'The district focus is dairy. Check milk supply and cold storage.'
+        elif name == 'Food Processing' and product:
+            local = 17 if product in staples else 31
+            reason = f'District focus · {product}. Check supplier prices and processing costs.'
+        elif name == 'Agri-input Store' and product in staples:
+            local, reason = 36, f'District focus · {product}. Ask growers about seasonal supply needs.'
+        elif name == 'Grocery / Kirana' and density and density >= 500:
+            local, reason = 30, f'{density:,} residents/km² in the 2011 district census. Check foot traffic on your street.'
+        elif name == 'Tailoring & Garments':
+            local = 5
+            reason = 'Lowest sample setup cost. Check your stitching skills and test uniform orders.'
+        elif name == 'Dairy & Milk Products' and density and density < 300:
+            local, reason = 12, 'Consider a delivery route across dispersed settlements. Check travel costs first.'
+        elif name == 'Poultry' and product in {'Maize','Rice'}:
+            local, reason = 18, f'District focus · {product}. Check whether local mills supply suitable feed.'
+        elif name == 'Rural Homestay' and profile(location)['tourism'] >= 70:
+            local, reason = 20, 'The sample tourism profile suggests checking visitor demand. Verify actual bookings.'
+        # No sector-specific signal for places outside district coverage.
+        if not district:
+            local = 0
+            reason = b['validation']
+        score = affordability + local + (b['growth'] + b['demand']) * .09
+        if margin < cost*.1:
+            score *= margin / (cost*.1)
+        rows.append(dict(name=name,capital=cost,revenue=b['revenue'],score=round(score,1),
+                         opportunity=b['opportunity'],reason=reason,gap=gap))
+    return sorted(rows, key=lambda r: (-r['score'],r['capital']))[:4]
 
 def generic_business_profile(category, location, margin):
     name = category.strip().title()
@@ -229,17 +261,31 @@ def build_analysis(location, margin, income, category=None):
         selected = recommendations(margin, location, income)[0]['name']
         suggested = True
         b = BUSINESSES[selected]
+    odop = lookup(location)
+    signal = "No matching district. Try a district name followed by Maharashtra."
+    if odop:
+        signal = f"{odop['product']} · {odop['district']} district, Maharashtra"
+        if selected == "Food Processing":
+            b = dict(b, opportunity=f"Explore processing opportunities for this district product group — {odop['product']}. Check supply, prices and buyer interest before investing.")
+    lp = dict(lp, crop=signal, odop=odop)
     fin=finance(margin)
     affordability=max(35,min(100,(margin/max(b['capital']*.10,1))*100))
     fit=round(max(45,min(97, b['demand']*.35+b['growth']*.20+lp['market']*.18+lp['road']*.07+affordability*.20)))
     market=round(max(45,min(97,lp['market']*.55+b['demand']*.25+lp['road']*.10+lp['farm']*.10)))
-    reachable=round(lp['population']*(.035+market/5000)); customers=round(reachable*(.10+b['demand']/1000))
+    district = evidence(odop)
+    if district:
+        reachable = round(min(district["lakh"]*100000, math.pi*25*district["density"]))
+        basis = "5 km scenario using uniform 2011 district density, capped at district population"
+    else:
+        reachable = round(lp["population"]*(.035+market/5000))
+        basis = "5–10 km sample scenario without district data"
+    customers=round(reachable*(.10+b['demand']/1000))
     monthly=b['revenue']*(.88+market/300); annual=monthly*12; op_profit=annual*b['margin']/100
     fixed=max(6000,monthly*.18); break_even=fixed/max(b['margin']/100,.05)
     working=b['capital']*.20; income_ratio=margin/max(income,1)
     feasibility='Strong' if fit>=80 and market>=80 else 'Promising' if fit>=68 and market>=65 else 'Needs validation'
     capital_gap=max(0,b['capital']-fin['project'])
-    summary=(f'{selected} is a {feasibility.lower()} prototype fit for {location}. The model estimates an indicative 5–10 km serviceable catchment of about {customers:,} potential customer units. Your available margin of ₹{money(margin):,} maps to an indicative project cost of ₹{money(fin["project"]):,} under the 10% margin formula, subject to scheme caps and eligibility.')
+    summary=(f'{selected} is a {feasibility.lower()} prototype fit for {location}. In a {basis}, the model gives {reachable:,} residents and {customers:,} hypothetical customers. The customer share is an unverified assumption. Your available margin of ₹{money(margin):,} maps to an indicative project cost of ₹{money(fin["project"]):,} under the 10% margin formula, subject to scheme caps and eligibility.')
     actions=[
         f'Validate demand with 20–30 local customer conversations and at least 5 paid/committed trial orders.',
         f'Compare at least 3 suppliers and record landed cost, transport, payment terms and minimum order size.',
@@ -249,11 +295,13 @@ def build_analysis(location, margin, income, category=None):
     ]
     if selected=='Food Processing': actions[0]='Validate crop/raw-material seasonality, local retailer interest and repeat purchase before buying major equipment.'
     if selected=='Rural Homestay': actions[0]='Validate visitor footfall, nearby attractions, road access and competing stay prices before renovation.'
+    if selected == "Food Processing" and odop:
+        actions[0] = f"District focus — {odop['product']}. Compare three local supplier quotes and ask retailers about trial orders. District designation alone does not establish demand."
     if selected=='Agri-input Store': actions[0]='Map nearby crop clusters and seasonal input demand; identify the top 20 products before stocking inventory.'
     return {
-      'location':location,'selected':selected,'suggested':suggested,'business':b,'location_profile':lp,'fit':fit,'market':market,'feasibility_label':feasibility,
+      'evidence':district, 'summary':summary, 'location':location,'selected':selected,'suggested':suggested,'business':b,'location_profile':lp,'fit':fit,'market':market,'feasibility_label':feasibility,
       'finance_label':'Comfortable' if income_ratio<=.35 else 'Moderate' if income_ratio<=.60 else 'High capital commitment','recommendations':recommendations(margin,location,income),'finance':fin,
-      'market_analysis':{'catchment':'Indicative 5–10 km','reachable_population':reachable,'primary_customers':customers,'distribution':b['channels'],'local_market_index':lp['market'],'road_access':lp['road'],'agri_index':lp['farm'],'tourism_index':lp['tourism']},
+      'market_analysis':{'catchment':basis,'reachable_population':reachable,'primary_customers':customers,'distribution':b['channels'],'local_market_index':lp['market'],'road_access':lp['road'],'agri_index':lp['farm'],'tourism_index':lp['tourism']},
       'feasibility_report':{
         'executive':summary,
         'local_context':lp['note'],
@@ -273,18 +321,24 @@ def build_analysis(location, margin, income, category=None):
       'swot':{'strengths':b['strengths'],'weaknesses':b['weaknesses'],'opportunities':b['opportunities'],'threats':b['threats']},
       'risk_plan':[{'risk':r,'mitigation':m} for r,m in b['risks']], 'pricing':b['pricing'],'validation_question':b['validation'],'action_plan':actions,
       'scheme_router':{'why':f"The prototype routes the indicative project cost of ₹{money(fin['project']):,} to {fin['scheme']}. This follows the configured financing thresholds.", 'eligibility':['Confirm beneficiary/category eligibility with the implementing agency','Confirm current project-cost and loan ceilings','Prepare identity/address/income/business documents as required','Verify current contribution, interest, moratorium and repayment conditions','Use official portals/agency guidance before applying']},
-      'note':'Prototype intelligence only. Market population, customer counts, revenue and growth values are illustrative model outputs. Production must replace demo profiles with verified Government/open data and current scheme rules.'
+      'note':'Prototype intelligence only. Market population, customer counts, revenue and growth values are illustrative model outputs. Only the separate government data panel and scheme references use published data.'
     }
 
 @app.route('/')
 def home():
-    return render_template('index.html', businesses=list(BUSINESSES), locations=list(LOCATION_PROFILES))
+    return render_template('index.html', businesses=list(BUSINESSES), locations=list(LOCATION_PROFILES)[:-1]+[r["name"]+", Maharashtra" for r in DISTRICTS.values() if r["name"]+", Maharashtra" not in LOCATION_PROFILES]+["Other / Enter manually"])
+
+@app.get('/api/mandi/<district>')
+def mandi(district):
+    return jsonify(prices(district))
 
 @app.post('/api/analyze')
 def analyze():
     data=request.get_json(force=True)
     location=(data.get('location') or 'Other / Enter manually').strip()
     if location=='Other / Enter manually': location=(data.get('custom_location') or '').strip() or location
+    if not location or location=='Other / Enter manually':
+        return jsonify(error="Enter your district or town."),400
     income_key=str(data.get('income') or '')
     margin_key=str(data.get('margin') or '')
     income=INCOME_OPTIONS.get(income_key)
@@ -296,9 +350,13 @@ def analyze():
         try: margin=float(data.get('custom_margin'))
         except: margin=0
     category=(data.get('category') or '').strip()
-    if category=='Other / Enter manually': category=(data.get('custom_category') or '').strip()
-    if margin<=0: return jsonify({'error':'Enter a valid available margin capital.'}),400
-    if income<=0: return jsonify({'error':'Enter a valid annual income.'}),400
+    if category=='Other / Enter manually':
+        category=(data.get('custom_category') or '').strip()
+        if not category:
+            return jsonify(error="Enter your business idea or choose suggestions."),400
+    category=next((k for k in BUSINESSES if k.casefold()==category.casefold()),category)
+    if not math.isfinite(margin) or margin<=0: return jsonify({'error':'Enter a valid available margin capital.'}),400
+    if not math.isfinite(income) or income<=0: return jsonify({'error':'Enter a valid annual income.'}),400
     return jsonify(build_analysis(location,margin,income,category))
 
 @app.post('/api/chat')
